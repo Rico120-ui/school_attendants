@@ -10,7 +10,9 @@
   <div class="layout-container">
     <div class="sidebar">
       <div class="logo-setec">
-        <img class="logo" src="{{ asset('images/setec-logo.png') }}" alt="SETEC Logo">
+        <a href="{{ route('teacher.teacher_dashboard') }}">
+            <img class="logo" src="{{ asset('images/setec-logo.png') }}" alt="SETEC Logo">
+        </a>
       </div>
       
       <h2>SETEC INSTITUTE</h2>

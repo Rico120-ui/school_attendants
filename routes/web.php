@@ -25,3 +25,25 @@ Route::prefix('student')->name('student.')->group(function() {
 });
 Route::get('/teacher/teacher_edit_profile', [TeacherController::class, 'editProfile'])->name('teacher.teacher_edit_profile');
 Route::put('/teacher/update-profile', [TeacherController::class, 'updateProfile'])->name('teacher.update-profile');
+
+Route::get('/districts', function(Request $request) {
+    return District::where('province_id', $request->province_id)->get();
+});
+
+Route::get('/communes', function(Request $request) {
+    return Commune::where('district_id', $request->district_id)->get();
+});
+
+Route::get('/villages', function(Request $request) {
+    return Village::where('commune_id', $request->commune_id)->get();
+});
+
+Route::prefix('teacher')->group(function() {
+    // Edit Profile (GET)
+    Route::get('/edit-profile', [TeacherController::class, 'editProfile'])
+         ->name('teacher.edit_profile');
+         
+    // Update Profile (POST/PUT)
+    Route::post('/update-profile', [TeacherController::class, 'updateProfile'])
+         ->name('teacher.update_profile');
+});
