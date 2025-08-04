@@ -29,7 +29,7 @@ return new class extends Migration
             $table->foreign('AddressID')->references('AddressID')->on('addresses');
             $table->unsignedBigInteger('UsertypeID')->nullable();
             $table->unsignedBigInteger('ClassID')->nullable();
-            $table->unsignedBigInteger('SubjectID')->nullable();
+        
             
             // Contact Information
             $table->string('email', 50)->unique();
@@ -51,7 +51,7 @@ return new class extends Migration
             // Foreign Key Constraints
             $table->foreign('UsertypeID')->references('UsertypeID')->on('user_types')->onDelete('set null');
             $table->foreign('ClassID')->references('ClassID')->on('classes')->onDelete('set null');
-            $table->foreign('SubjectID')->references('SubjectID')->on('subjects')->onDelete('set null');
+            
         });
 
     }

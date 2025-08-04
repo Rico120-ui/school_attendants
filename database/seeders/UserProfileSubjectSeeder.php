@@ -2,20 +2,35 @@
 
 namespace Database\Seeders;
 
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-
-class UserProfileSubjectSeeder extends Seeder
+class UserprofileSubjectSeeder extends Seeder
 {
+    /**
+     * Run the database seeds.
+     */
     public function run(): void
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');  // disable FK checks
-        DB::table('subjects')->truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');  // enable FK checks
+        // Disable FK checks to allow truncation without errors
+        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        DB::table('userprofile_subject')->truncate();
+        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-        DB::table('subjects')->insert([
-            ['SubjectID' => 1, 'Code' => 'ENG101', 'Name' => 'English Literature', 'Description' => 'Introduction to English literature.', 'created_at' => now(), 'updated_at' => now()],
-            ['SubjectID' => 2, 'Code' => 'MATH101', 'Name' => 'Calculus I', 'Description' => 'Basic differential and integral calculus.', 'created_at' => now(), 'updated_at' => now()],
+        // Insert without specifying UserprofileSubjectID, let DB auto-increment
+        DB::table('userprofile_subject')->insert([
+            [
+                'UserprofileID' => 1,  // link user 1
+                'SubjectID' => 1,      // with subject 1
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'UserprofileID' => 2,  // link user 2
+                'SubjectID' => 1,      // with subject 1 (not 2 as your comment says)
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }

@@ -4,8 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class UserProfile extends Model
+class UserProfile extends Authenticatable
 {
     use HasFactory;
 
@@ -33,6 +34,10 @@ class UserProfile extends Model
         'remember_token',
     ];
 
+    protected $casts = [
+        'dob' => 'date',
+    ];
+
     public function setPasswordAttribute($password)
     {
         $this->attributes['password'] = bcrypt($password);
@@ -43,24 +48,34 @@ class UserProfile extends Model
         return 'UserprofileID';
     }
 
-    // Example relationships
+    // Relationship with UserType
     public function userType()
     {
         return $this->belongsTo(UserType::class, 'UsertypeID', 'UsertypeID');
     }
 
-    public function subject()
+    // Relationship with Subject
+    // In UserProfile.php
+   public function subjects()
     {
-        return $this->belongsTo(Subject::class, 'SubjectID', 'SubjectID');
+        return $this->belongsToMany(Subject::class, 'userprofile_subject', 'UserprofileID', 'SubjectID');
     }
 
-    public function class()
+
+   public function class()
     {
         return $this->belongsTo(ClassModel::class, 'ClassID', 'ClassID');
     }
 
+    // Relationship with Address (updated)
     public function address()
     {
-        return $this->belongsTo(Address::class, 'AddressID', 'id');
+        return $this->belongsTo(Address::class, 'AddressID', 'AddressID');
+    }
+
+    // Relationship with User (if you have a separate users table)
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'UserprofileID', 'id');
     }
 }

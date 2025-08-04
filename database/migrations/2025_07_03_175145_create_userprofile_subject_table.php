@@ -11,15 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('userprofile_subject', function (Blueprint $table) {
-            $table->id('UserprofileSubjectID');
-            $table->unsignedBigInteger('UserprofileID');
-            $table->unsignedBigInteger('SubjectID');
-            $table->timestamps();
+       Schema::create('userprofile_subject', function (Blueprint $table) {
+        $table->unsignedBigInteger('UserprofileID');
+        $table->unsignedBigInteger('SubjectID');
+        $table->timestamps();
 
-            $table->foreign('UserprofileID')->references('UserprofileID')->on('user_profiles')->onDelete('cascade');
-            $table->foreign('SubjectID')->references('SubjectID')->on('subjects')->onDelete('cascade');
-        });
+        $table->primary(['UserprofileID', 'SubjectID']);  // composite primary key
+
+        $table->foreign('UserprofileID')->references('UserprofileID')->on('user_profiles')->onDelete('cascade');
+        $table->foreign('SubjectID')->references('SubjectID')->on('subjects')->onDelete('cascade');
+    });
+
     }
 
     /**

@@ -32,14 +32,15 @@ class DatabaseSeeder extends Seeder
             VillageSeeder::class,
             UserProfileUserTypeSeeder::class,
             UserProfileClassSeeder::class,
+            SubjectSeeder::class,
             UserProfileSubjectSeeder::class,
             UserProfileSeeder::class,
             AddressSeeder::class, ProvinceSeeder::class,
             DistrictSeeder::class,
             CommuneSeeder::class,
             VillageSeeder::class,
-            AddressSeeder::class,       
-            UserProfileSeeder::class,   
+            AddressSeeder::class, 
+            UserProfileUserType::class,        
 
         ]);
     }

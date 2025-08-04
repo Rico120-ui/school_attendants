@@ -18,4 +18,9 @@ class Subject extends Model
         'created_at',
         'updated_at'
     ];
+   public function userProfiles()
+    {
+        // specify exact pivot table name
+        return $this->belongsToMany(UserProfile::class, 'userprofile_subject', 'SubjectID', 'UserprofileID');
+    }
 }

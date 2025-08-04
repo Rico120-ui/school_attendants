@@ -10,17 +10,11 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    // Specify the actual table name
     protected $table = 'user_profiles';
-
-    // Specify your primary key if not 'id'
     protected $primaryKey = 'UserprofileID';
+    public $incrementing = true;
+    protected $keyType = 'int';
 
-    // If your primary key is not auto-incrementing integer, add:
-    // public $incrementing = false;
-    // protected $keyType = 'string';  // only if primary key is string
-
-    // Specify which columns are fillable (match your columns)
     protected $fillable = [
         'first_name',
         'last_name',
@@ -38,24 +32,43 @@ class User extends Authenticatable
         'photo',
     ];
 
-    // Hide sensitive attributes
     protected $hidden = [
         'password',
-        'remember_token',  // if you use remember token
+        'remember_token',
     ];
 
-    // Casts for attribute types
     protected $casts = [
         'dob' => 'date',
         'password' => 'hashed',
-        // add other casts if needed
     ];
-    public function userProfile()
+
+    // Relationship with UserType
+    public function userType()
     {
-        return $this->hasOne(UserProfile::class, 'UserID', 'id');
+        return $this->belongsTo(UserType::class, 'UsertypeID', 'UsertypeID');
     }
+
+    // Relationship with Class
+    public function class()
+    {
+        return $this->belongsTo(ClassModel::class, 'ClassID', 'ClassID');
+    }
+
+    // Relationship with Subject
+   public function subjects()
+    {
+        return $this->belongsToMany(Subject::class, 'userprofile_subject', 'UserprofileID', 'SubjectID');
+    }
+
+    // Relationship with Address (updated)
     public function address()
     {
-        return $this->belongsTo(Address::class, 'AddressID', 'id');
+        return $this->belongsTo(Address::class, 'AddressID', 'AddressID');
+    }
+
+    // If you have a separate user_profiles table (remove if not needed)
+    public function userProfile()
+    {
+        return $this->hasOne(UserProfile::class, 'UserprofileID', 'UserprofileID');
     }
 }
